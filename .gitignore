@@ -1,0 +1,43 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+env/
+.env
+
+# 本地依赖 vendor / pip wheel cache（沙盒离线安装产物）
+_vendor/
+_pip*.log
+
+# 测试
+.pytest_cache/
+
+# Trae / IDE
+.trae/
+.vscode/
+.idea/
+*.swp
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Excel 临时锁文件
+~$*.xlsx
+
+# 项目运行产物
+report.xlsx
+_screenshots/

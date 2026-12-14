@@ -1,0 +1,58 @@
+# Excel 自动化处理工具配置文件
+# 相对路径均以本配置文件所在目录为基准
+
+# 输入目录：存放待合并的 xlsx 文件
+input_dir: "data"
+
+# 输出文件：最终生成的报表路径
+output_file: "report.xlsx"
+
+# 日志级别：DEBUG / INFO / WARNING / ERROR
+log_level: "INFO"
+
+# 合并规则
+merge:
+  # 是否仅读取每个文件的第一个 sheet
+  first_sheet_only: true
+
+# 数据清洗规则
+clean:
+  # 是否去重（完全相同的行）
+  drop_duplicates: true
+  # 是否去除字符串首尾空格
+  strip_whitespace: true
+  # 空值填充策略：zero（填 0）/ unknown（填 "未知"）/ delete（删除该行）
+  fill_strategy: "unknown"
+  # 需要强制解析为日期的列名，留空则自动推断
+  date_columns: []
+  # 日期统一输出格式
+  date_format: "%Y-%m-%d"
+
+# 汇总统计配置
+aggregate:
+  # 分组字段（支持多字段）
+  group_by: ["部门", "月份"]
+  # 聚合指标：键为输出列名，value 为 {column, func}
+  # func 支持 pandas agg 内置字符串：sum / mean / count / max / min
+  metrics:
+    销售额合计:
+      column: "销售额"
+      func: "sum"
+    数量合计:
+      column: "数量"
+      func: "sum"
+    销售额均值:
+      column: "销售额"
+      func: "mean"
+
+# 报表与图表
+report:
+  # 图表标题
+  chart_title: "月度销售汇总"
+  # 图表 X 轴字段（应与 aggregate.group_by 最后一列对应）
+  chart_x_field: "月份"
+  # 图表 Y 轴字段（应在 aggregate.metrics 的输出列中）
+  chart_y_field: "销售额合计"
+  # 图表分组字段（图例，例如"部门"）。必须是汇总表中的非数值列；
+  # 不配置时：除 x/y 外恰好有一个非数值列才自动推断，多个候选时抛错。
+  chart_group_field: "部门"
